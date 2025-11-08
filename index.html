@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feliz Cumpleaños Erika 🕷️</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Permanent+Marker&family=Roboto:wght@300;400;700&display=swap');
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            overflow-x: hidden;
+            background: #000;
+            color: white;
+        }
+
+        .initial-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #e31e24 0%, #780000 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 3000;
+            transition: opacity 1s, visibility 1s;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .initial-screen.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .initial-logo {
+            font-size: clamp(2.5em, 8vw, 4em);
+            font-weight: bold;
+            color: white;
+            text-shadow: 0 0 30px rgba(0, 0, 0, 0.8);
+            margin-bottom: 50px;
+            animation: pulse 2s infinite;
+            white-space: nowrap;
+        }
+
+        .start-btn {
+            padding: clamp(15px, 5vw, 25px) clamp(30px, 10vw, 60px);
+            font-size: clamp(1.2em, 4vw, 1.8em);
+            font-weight: bold;
+            color: white;
+            background: linear-gradient(135deg, #0077b6, #023e8a);
+            border: 3px solid white;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+            text-transform: uppercase;
+        }
+
+        .start-btn:hover {
+            transform: translateY(-8px) scale(1.05);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 2000;
+            animation: confettiFall linear forwards;
+        }
+
+        @keyframes confettiFall {
+            0% {
+                opacity: 1;
+                transform: translateY(-100px) rotate(0deg);
+            }
+
+            100% {
+                opacity: 0;
+                transform: translateY(100vh) rotate(720deg);
+            }
+        }
+
+        .balloon {
+            position: fixed;
+            width: 50px;
+            height: 65px;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 2500;
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            animation: balloonRise ease-out forwards;
+            box-shadow:
+                inset -10px -10px 20px rgba(0, 0, 0, 0.3),
+                0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .balloon::after {
+            content: '';
+            position: absolute;
+            bottom: -30px;
+            left: 50%;
+            width: 2px;
+            height: 30px;
+            background: rgba(255, 255, 255, 0.5);
+            transform: translateX(-50%);
+        }
+
+        @keyframes balloonRise {
+            0% {
+                opacity: 1;
+                transform: translateY(100vh) rotate(0deg) scale(1);
+            }
+
+            30% {
+                opacity: 1;
+            }
+
+            70% {
+                opacity: 1;
+                transform: translateY(30vh) rotate(15deg) scale(1.1);
+            }
+
+            100% {
+                opacity: 0;
+                transform: translateY(-150px) rotate(30deg) scale(0.9);
+            }
+        }
+
+        .hero-section {
+            position: relative;
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: clamp(20px, 5vw, 80px);
+            opacity: 0;
+            transition: opacity 1.5s;
+            overflow: hidden;
+        }
+
+        .hero-section.show {
+            opacity: 1;
+        }
+
+        .hero-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background:
+                radial-gradient(circle at 30% 40%, rgba(227, 30, 36, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 70% 60%, rgba(0, 119, 182, 0.3) 0%, transparent 50%),
+                linear-gradient(135deg, #1a0000 0%, #000033 50%, #001a33 100%);
+            opacity: 0.9;
+            z-index: 1;
+        }
+
+        /* Agregar telaraña decorativa */
+        .web-pattern {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image:
+                repeating-linear-gradient(0deg, transparent, transparent 100px, rgba(255, 255, 255, 0.03) 100px, rgba(255, 255, 255, 0.03) 102px),
+                repeating-linear-gradient(90deg, transparent, transparent 100px, rgba(255, 255, 255, 0.03) 100px, rgba(255, 255, 255, 0.03) 102px),
+                repeating-linear-gradient(45deg, transparent, transparent 141px, rgba(255, 255, 255, 0.02) 141px, rgba(255, 255, 255, 0.02) 143px),
+                repeating-linear-gradient(-45deg, transparent, transparent 141px, rgba(255, 255, 255, 0.02) 141px, rgba(255, 255, 255, 0.02) 143px);
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(10, 10, 10, 0.8) 0%, rgba(26, 26, 46, 0.7) 50%, rgba(22, 33, 62, 0.8) 100%);
+            z-index: 2;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            max-width: 700px;
+            animation: slideInLeft 1s ease-out 0.5s both;
+            padding-right: 20px;
+            /* Espacio adicional para separar del Spider-Man */
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-100px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .spider-logo {
+            width: clamp(60px, 10vw, 80px);
+            height: clamp(60px, 10vw, 80px);
+            margin-bottom: 30px;
+            animation: swing 3s ease-in-out infinite;
+        }
+
+        @keyframes swing {
+
+            0%,
+            100% {
+                transform: rotate(-5deg);
+            }
+
+            50% {
+                transform: rotate(5deg);
+            }
+        }
+
+        .hero-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(2.8em, 9vw, 7.5em);
+            /* Reducido ligeramente */
+            line-height: 0.85;
+            margin-bottom: 10px;
+            text-shadow: 4px 4px 8px rgba(0, 0, 0, 0.8);
+            letter-spacing: 4px;
+            /* Reducido ligeramente */
+            color: #fff;
+            white-space: nowrap;
+        }
+
+        .hero-subtitle {
+            font-family: 'Permanent Marker', cursive;
+            text-align: center;
+            font-size: clamp(1.8em, 5.5vw, 3.4em);
+            /* Reducido ligeramente */
+            background: linear-gradient(135deg, #e31e24, #ff6b9d);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 30px;
+            letter-spacing: 1.5px;
+            /* Reducido ligeramente */
+            text-shadow: none;
+            transform: rotate(-2deg);
+            white-space: nowrap;
+        }
+
+        .hero-description {
+            font-size: clamp(0.95em, 2.8vw, 1.25em);
+            /* Reducido ligeramente */
+            line-height: 1.7;
+            /* Reducido ligeramente */
+            color: #ddd;
+            margin-bottom: 35px;
+            /* Reducido ligeramente */
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+        }
+
+        .highlight {
+            color: #ff6b9d;
+            font-weight: bold;
+        }
+
+        .hero-button {
+            display: inline-block;
+            padding: clamp(15px, 4vw, 20px) clamp(30px, 8vw, 50px);
+            font-size: clamp(1em, 3vw, 1.4em);
+            font-weight: bold;
+            color: white;
+            background: linear-gradient(135deg, #e31e24, #c1121f);
+            border: 3px solid white;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            box-shadow: 0 10px 30px rgba(227, 30, 36, 0.6);
+        }
+
+        .hero-button:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(227, 30, 36, 0.9);
+        }
+
+        .spiderman-float {
+            position: absolute;
+            right: clamp(10px, 3vw, 50px);
+            /* Movido más a la derecha */
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 15;
+            animation: floatSpider 4s ease-in-out infinite;
+        }
+
+        @keyframes floatSpider {
+
+            0%,
+            100% {
+                transform: translateY(-50%) translateX(0px);
+            }
+
+            50% {
+                transform: translateY(-55%) translateX(-20px);
+            }
+        }
+
+        .spiderman-float img {
+            width: clamp(280px, 45vw, 500px);
+            /* Reducido ligeramente */
+            height: auto;
+            filter: drop-shadow(0 30px 60px rgba(227, 30, 36, 0.6));
+        }
+
+        .social-icons {
+            position: absolute;
+            top: 50px;
+            right: clamp(20px, 5vw, 80px);
+            display: flex;
+            gap: 20px;
+            z-index: 100;
+        }
+
+        .social-icon {
+            width: clamp(35px, 8vw, 45px);
+            height: clamp(35px, 8vw, 45px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 50%;
+            color: white;
+            font-size: clamp(1em, 3vw, 1.3em);
+            transition: all 0.3s;
+            cursor: pointer;
+            backdrop-filter: blur(10px);
+        }
+
+        .social-icon:hover {
+            background: #e31e24;
+            transform: translateY(-5px);
+        }
+
+        .letter-section {
+            position: relative;
+            min-height: 100vh;
+            background:
+                radial-gradient(circle at 70% 60%, rgba(0, 119, 182, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 30% 40%, rgba(227, 30, 36, 0.3) 0%, transparent 50%),
+                linear-gradient(135deg, #1a0000 0%, #000033 50%, #001a33 100%);
+            padding: clamp(50px, 10vw, 100px) clamp(20px, 5vw, 80px);
+            display: none;
+            z-index: 2;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .letter-section.show {
+            display: block;
+            animation: fadeIn 1s ease-out;
+            pointer-events: all;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        .letter-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: 20px;
+            padding: clamp(30px, 8vw, 80px);
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+            border: 5px solid #e31e24;
+            position: relative;
+            color: #333;
+            overflow: hidden;
+        }
+
+        /* Efecto de telarañas suave sobre el degradado */
+        .letter-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image:
+                repeating-linear-gradient(0deg, transparent, transparent 120px, rgba(255, 255, 255, 0.03) 120px, rgba(255, 255, 255, 0.03) 122px),
+                repeating-linear-gradient(90deg, transparent, transparent 120px, rgba(255, 255, 255, 0.03) 120px, rgba(255, 255, 255, 0.03) 122px),
+                repeating-linear-gradient(45deg, transparent, transparent 170px, rgba(255, 255, 255, 0.02) 170px, rgba(255, 255, 255, 0.02) 172px),
+                repeating-linear-gradient(-45deg, transparent, transparent 170px, rgba(255, 255, 255, 0.02) 170px, rgba(255, 255, 255, 0.02) 172px);
+            opacity: 0.25;
+            mix-blend-mode: lighten;
+            filter: blur(1px);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* 🕷️ Araña en la esquina superior derecha */
+        .letter-container::before {
+            content: "🕷️";
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            font-size: clamp(2em, 6vw, 4em);
+            opacity: 0.2;
+            animation: spiderMove 3s ease-in-out infinite;
+        }
+
+        /* 🕸️ Telaraña en la esquina inferior izquierda */
+        .letter-container::after {
+            content: "🕸️";
+            position: absolute;
+            bottom: 30px;
+            left: 30px;
+            font-size: clamp(2em, 6vw, 4em);
+            opacity: 0.2;
+        }
+
+        /* Movimiento suave de la araña */
+        @keyframes spiderMove {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(6px);
+            }
+        }
+
+        .letter-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(2em, 6vw, 3.5em);
+            color: #e31e24;
+            text-align: center;
+            margin-bottom: 40px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .letter-content {
+            font-size: clamp(1em, 3vw, 1.3em);
+            line-height: 2;
+            color: #333;
+            margin-bottom: 40px;
+        }
+
+        .letter-content p {
+            margin-bottom: 25px;
+        }
+
+        .signature {
+            text-align: right;
+            font-style: italic;
+            font-size: clamp(1.1em, 3vw, 1.5em);
+            color: #0077b6;
+            margin-top: 50px;
+            font-weight: 500;
+        }
+
+        /* Media queries adicionales para mejor compatibilidad */
+        @media (max-width: 1200px) {
+            .hero-content {
+                max-width: 60%;
+                /* Ajustado para pantallas grandes */
+            }
+
+            .spiderman-float {
+                right: clamp(5px, 2vw, 30px);
+                /* Más a la derecha en pantallas grandes */
+            }
+        }
+
+        @media (max-width: 992px) {
+            .hero-content {
+                max-width: 70%;
+                /* Ajustado para pantallas medianas */
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-section {
+                text-align: center;
+            }
+
+            .hero-content {
+                max-width: 100%;
+                text-align: center;
+                padding-right: 0;
+            }
+
+            .spiderman-float {
+                position: relative;
+                right: auto;
+                top: auto;
+                transform: none;
+                margin: 40px auto;
+                width: 100%;
+                display: flex;
+                justify-content: center;
+            }
+
+            .spiderman-float img {
+                width: 70%;
+                max-width: 300px;
+            }
+
+            .social-icons {
+                top: 20px;
+                right: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .initial-logo {
+                margin-bottom: 30px;
+            }
+
+            .hero-title {
+                letter-spacing: 3px;
+            }
+
+            .hero-subtitle {
+                letter-spacing: 1px;
+            }
+
+            .letter-container {
+                padding: 25px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="initial-screen" id="initialScreen">
+        <div class="initial-logo">🕷️ SPIDER-MAN 🕷️</div>
+        <button class="start-btn" onclick="startExperience()">¡DESCUBRE TU SORPRESA ERIKA!</button>
+    </div>
+
+    <div class="hero-section" id="heroSection">
+        <div class="hero-background"></div>
+        <div class="web-pattern"></div>
+        <div class="hero-overlay"></div>
+
+        <div class="hero-content">
+            <svg class="spider-logo" viewBox="0 0 100 100" fill="white">
+                <path d="M50 10 L60 30 L80 30 L65 45 L70 65 L50 50 L30 65 L35 45 L20 30 L40 30 Z" />
+            </svg>
+
+            <h1 class="hero-title">SPIDER-MAN</h1>
+
+            <h3 class="hero-subtitle">Feliz Cumpleaños ERIKA</h3>
+
+
+            <p class="hero-description">
+                Este es <span class="highlight">un nuevo comienzo</span> de una
+                <span class="highlight">historia magnífica</span> que estás a punto de escribir.
+                Un año más lleno de aventuras extraordinarias, sueños por cumplir y momentos
+                inolvidables que te harán brillar más que nunca.
+            </p>
+
+            <p class="hero-description">
+                Al igual que Spider-Man, tienes superpoderes únicos: tu sonrisa que ilumina
+                cualquier lugar, tu valentía para enfrentar cualquier desafío, y tu corazón
+                que hace del mundo un lugar mejor.
+            </p>
+
+            <button class="hero-button" onclick="showLetter()">LEE TU CARTA ESPECIAL</button>
+            <br><br><br>
+        </div>
+
+        <div class="spiderman-float">
+            <img src="https://freepngimg.com/thumb/spiderman/104499-spider-man-miles-morales-png-file-hd.png"
+                alt="Spider-Man"
+                onerror="this.src='https://www.pngmart.com/files/22/Spider-Man-Miles-Morales-PNG-Isolated-File.png'">
+        </div>
+    </div>
+
+    <div class="letter-section" id="letterSection">
+        <div class="letter-container">
+            <h1 class="letter-title">🎂 Feliz cumpleaños, Chichii 💌</h1>
+            <div class="letter-content">
+
+                <p>
+                    Hoy cumple años una de las personitas más especiales que tengo en mi vida. 💕
+                    Gracias por ser esa amiga increíble, la que siempre sabe escuchar, aconsejar y hacer reír.
+                    Eres esa presencia que da calma, alegría y cariño, y me alegra muchísimo poder compartir tantos
+                    momentos contigo. 
+                </p>
+
+                <p>
+                    Este nuevo año que comienzas es como el primer capítulo de una historia épica.
+                    Una historia donde tú eres la heroína principal, donde cada día es una nueva
+                    aventura y donde tienes el poder de crear los momentos más increíbles.
+                </p>
+
+                <p>
+                    Este nuevo año será distinto, empezarás una nueva etapa en la universidad, y aunque vayamos a
+                    diferentes, quiero que sepas que siempre voy a estar para ti, en tus logros, en tus fracasos, y en
+                    cada paso que des. 💗
+                    Porque te conozco, y sé que tienes una fuerza y un corazón enormes, y no importa dónde estemos,
+                    siempre vas a tenerme cerca. 🌷
+                </p>
+
+                <p>
+                    Al igual que Spider-Man enfrenta cada desafío con valentía, determinación y
+                    siempre con el corazón en el lugar correcto, tú también tienes esa fuerza
+                    interior que te hace especial. 
+                    Nunca olvides que eres capaz de lograr todo lo que te propongas.
+                </p>
+
+                <p>
+                    Que este año esté lleno de momentos felices que te hagan reír, de sueños
+                    cumplidos que te llenen de orgullo, de risas infinitas con las personas que
+                    amas, y de todo aquello que tu hermoso corazón desea.
+                </p>
+
+                <p>
+                    Recuerda siempre: con un gran corazón viene una gran capacidad de hacer
+                    felices a los demás, y tú tienes eso en abundancia. Nunca dejes de ser esa
+                    persona auténtica, valiente y llena de amor que eres.
+                </p>
+
+                <p>
+                    Gracias por ser tú, por tu amistad incondicional y por todos los momentos
+                    maravillosos que hemos compartido. Estoy emocionada por todo lo que este
+                    nuevo año traerá para ti.
+                </p>
+
+                <p>
+                    Y para cerrar con un toque especial, como diría Spider-Man 🕸️:
+<br>
+                    Entre redes y cielos te veré brillar,<br>
+                    tu historia recién empieza a despegar. <br>
+                    Si tropiezas, allí voy a estar, <br>
+                    porque tu amistad vale más que volar. 
+                </p>
+
+                <p>
+                    ¡Feliz cumpleaños, Erika! Que este sea el inicio de tu mejor capítulo.
+                    El mundo es tuyo para conquistarlo, asi que ve y devora como siempre. 🎈❤️✨
+                </p>
+            </div>
+            <div class="signature">
+                Con todo mi cariño,<br>
+                Sofia Palacios
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function createConfetti() {
+            const colors = ['#e31e24', '#ff6b9d', '#0077b6', '#ffd700', '#00ff00', '#ff00ff'];
+            const confetti = document.createElement('div');
+            confetti.className = 'confetti';
+            confetti.style.left = Math.random() * 100 + '%';
+            confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+            confetti.style.animationDuration = (Math.random() * 3 + 2) + 's';
+            confetti.style.animationDelay = Math.random() * 0.5 + 's';
+            document.body.appendChild(confetti);
+
+            setTimeout(() => confetti.remove(), 5000);
+        }
+
+        function createBalloon() {
+            const colors = ['#e31e24', '#ff6b9d', '#0077b6', '#ffd700', '#00ff00', '#ff00ff', '#ff4500'];
+            const balloon = document.createElement('div');
+            balloon.className = 'balloon';
+            balloon.style.left = Math.random() * 90 + 5 + '%';
+            balloon.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+            balloon.style.animationDuration = (Math.random() * 3 + 4) + 's';
+            balloon.style.animationDelay = Math.random() * 0.3 + 's';
+
+            // Agregar hilo del globo
+            balloon.style.boxShadow = `0 70px 0 -60px ${balloon.style.backgroundColor}`;
+
+            document.body.appendChild(balloon);
+
+            setTimeout(() => balloon.remove(), 8000);
+        }
+
+        function startExperience() {
+            const initialScreen = document.getElementById('initialScreen');
+            const heroSection = document.getElementById('heroSection');
+
+            initialScreen.classList.add('hidden');
+
+            setTimeout(() => {
+                heroSection.classList.add('show');
+            }, 1000);
+        }
+
+        function showLetter() {
+            const letterSection = document.getElementById('letterSection');
+
+            // Crear MUCHOS confetis
+            for (let i = 0; i < 150; i++) {
+                setTimeout(() => createConfetti(), i * 20);
+            }
+
+            // Crear MUCHOS globos
+            for (let i = 0; i < 30; i++) {
+                setTimeout(() => createBalloon(), i * 80);
+            }
+
+            // Mostrar carta
+            letterSection.classList.add('show');
+            letterSection.scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+
+</html>
